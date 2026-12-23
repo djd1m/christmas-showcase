@@ -8,41 +8,67 @@ const facts = [
         "level": 4,
         "use": "Для длинных видео, аудиозаписей и архивов. Сохраняйте принятые части файла, чтобы продолжить передачу после разрыва.",
         "limit": "Нужны хранилище с загрузкой по частям, проверка того же файла и защита от повторного списания.",
-        "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/upload-pause-preferences/08_qe_report.md"
+        "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/upload-pause-preferences/08_qe_report.md",
+        "proof": "После изменения настройки передачу продолжили с прежними частями в S3. Получили клип и подтвердили одно списание."
       },
       {
         "title": "Версии результата",
         "level": 4,
         "use": "Для генерации видео, изображений и отчётов. Пока новый файл обрабатывается, оставьте читателю прежнюю версию.",
         "limit": "Понадобятся очередь, отдельные версии файлов и атомарное переключение. Ошибки стоит проверить в изолированной среде.",
-        "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/clip-layout-status/08_qe_report.md"
+        "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/clip-layout-status/08_qe_report.md",
+        "proof": "На сайте проверили смену версии и доступ к прошлому файлу при пересборке. Отказ обработчика воспроизвели на стенде."
       },
       {
         "title": "История поддержки",
         "level": 4,
         "use": "Для личных кабинетов и сервисов с подпиской. Открывайте диалог пользователя одним действием после входа.",
         "limit": "Свяжите диалог с проверенным аккаунтом. Проверьте смену пользователя на одном устройстве и разграничение гостевой истории.",
-        "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/support-history-default/08_qe_report.md"
+        "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/support-history-default/08_qe_report.md",
+        "proof": "На рабочем сайте проверили два тестовых аккаунта. После повторного входа каждый видел собственную историю."
       },
       {
         "title": "Учёт рекомендаций",
         "level": 3,
         "use": "Для продуктов с партнёрами. Показывайте блогеру и владельцу регистрации, активность и оплаты из одного источника.",
         "limit": "Определите правила привязки и возвратов, отделите тестовые операции от реальных. Проверьте расчёт с реальным партнёром.",
-        "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/blogger-acceptance/08_qe_report.md"
+        "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/blogger-acceptance/08_qe_report.md",
+        "proof": "Путь трёх ролей пройден с тестовыми платежами. Полный цикл реальной выплаты партнёру этим сценарием не подтверждён."
       },
       {
         "title": "Возврат попытки",
         "level": 3,
         "use": "Для ИИ-сервисов с лимитами. Верните попытку пользователю при подтверждённом отказе поставщика до выполнения задания.",
         "limit": "Опишите точный перечень ошибок. Неизвестный исход требует сверки. Повтор события не должен повторно пополнить лимит.",
-        "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/cloudru-selection-quota-refund/08_qe_report.md"
+        "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/cloudru-selection-quota-refund/08_qe_report.md",
+        "proof": "Проверка воспроизвела отказ провайдера на границе HTTP. Специально создавать сбой в рабочем сервисе не потребовалось."
       },
       {
         "title": "Пакетное скачивание",
         "level": 1,
         "use": "Для экспорта нескольких готовых видео, документов или изображений из одной задачи.",
         "limit": "Сначала согласуйте сценарий и проверьте, как браузер сохраняет несколько файлов. Включайте только доступные результаты.",
+        "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-25-project-dynamics/evidence.md",
+        "proof": "Макет показывает число файлов и состояния полной и частичной готовности. Получение нескольких MP4 ещё не проверяли."
+      }
+    ],
+    "highlights": [
+      {
+        "date": "28 окт",
+        "title": "Проверили длинную запись",
+        "body": "Из 88 минут получили четыре клипа. Все воспроизвели в браузере, один скачали и проверили.",
+        "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/launch-readiness-20261028/README.md"
+      },
+      {
+        "date": "17 ноя",
+        "title": "Вернули загрузку после паузы",
+        "body": "Настройки можно поменять без потери загруженных частей. Подтверждение почты перед оплатой сохраняет выбор пакета.",
+        "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-18-project-dynamics/evidence.md"
+      },
+      {
+        "date": "18 ноя",
+        "title": "Обновили монтаж и поддержку",
+        "body": "За день вышли девять изменений, включая автокомпоновку, смену музыки и полноэкранный просмотр. Опубликованы семь демонстраций.",
         "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-25-project-dynamics/evidence.md"
       }
     ]
@@ -99,6 +125,26 @@ const facts = [
         "source": "https://github.com/djd1m/rag-sales-chatbase/blob/a4283c1f82196a999ecd416360fc55233e4df296/features/paid-plan-packages/08_qe_report.md",
         "proof": "Проверены параллельные списания и остатки в кабинете. На рабочем сайте опубликованы тарифы, оплата отключена."
       }
+    ],
+    "highlights": [
+      {
+        "date": "18 ноября",
+        "title": "Запуск на отдельном сервере",
+        "text": "Сервис заработал по HTTPS. Первые запросы подтвердили подключение DeepSeek для ответов и Cloud.ru для поиска.",
+        "url": "https://github.com/djd1m/rag-sales-chatbase/blob/a4283c1f82196a999ecd416360fc55233e4df296/deploy/vps/launch-2026-11-18.md"
+      },
+      {
+        "date": "25 ноября",
+        "title": "Новый кабинет и установка",
+        "text": "Обновили путь от загрузки материала до установки виджета. При выпуске ответили все десять проверенных публичных адресов.",
+        "url": "https://github.com/djd1m/rag-sales-chatbase/blob/a4283c1f82196a999ecd416360fc55233e4df296/features/customer-trust/07_code_changes/release-validation.md"
+      },
+      {
+        "date": "2 декабря",
+        "title": "Почта и поддержка",
+        "text": "Подключили Resend и отдельный чат для обращений. Доставку письма и диалог с оператором предстоит проверить.",
+        "url": "https://github.com/djd1m/rag-sales-chatbase/blob/a4283c1f82196a999ecd416360fc55233e4df296/docs/BACKLOG.md"
+      }
     ]
   },
   {
@@ -110,42 +156,68 @@ const facts = [
         "level": 4,
         "use": "Извлекать объекты с фото, а числовые показатели брать из проверяемой базы.",
         "limit": "Для другой предметной области нужны собственный справочник и правила сопоставления.",
-        "source": "https://github.com/djd1m/tarelka/blob/main/docs/operations/food-matching-fix-2026-12-02.md"
+        "source": "https://github.com/djd1m/tarelka/blob/48b9ae60a83d9b24e5904bea38f59b3cf35d5c62/docs/operations/food-matching-fix-2026-12-02.md",
+        "proof": "Автоматический разбор принимает только однозначное совпадение. Команда пересчитала опубликованную карточку после обнаружения ошибки в подборе продукта."
       },
       {
         "title": "Лимит бесплатных попыток",
         "level": 4,
         "use": "Ограничивать затраты на распознавание или генерацию на уровне аккаунта и устройства.",
         "limit": "Проверить переход гостя в аккаунт и параллельные запросы. Разные анонимные устройства не всегда можно связать.",
-        "source": "https://github.com/djd1m/tarelka/blob/main/docs/operations/diary-dark-theme-release-2026-12-09.md"
+        "source": "https://github.com/djd1m/tarelka/blob/48b9ae60a83d9b24e5904bea38f59b3cf35d5c62/docs/operations/diary-dark-theme-release-2026-12-09.md",
+        "proof": "Версия с десятью попытками выпущена 9 декабря. Лимит сохраняется при выходе и учитывает связанные сеансы."
       },
       {
         "title": "Письмо с подтверждением",
         "level": 3,
         "use": "Подтвердить адрес до создания аккаунта. Ссылка действует один раз.",
         "limit": "Настроить домен отправителя и проверить открытие ссылки из мобильной почты.",
-        "source": "https://github.com/djd1m/tarelka/blob/main/docs/mockups/feature-board-2026-12-16/sources/today.md"
+        "source": "https://github.com/djd1m/tarelka/blob/48b9ae60a83d9b24e5904bea38f59b3cf35d5c62/docs/mockups/feature-board-2026-12-16/sources/today.md",
+        "proof": "Получатель подтвердил доставку контрольного письма с тестового стенда. До подтверждения войти нельзя, а повторно воспользоваться ссылкой не удалось."
       },
       {
         "title": "Напоминания по событиям",
         "level": 3,
         "use": "Пропускать напоминание, если пользователь уже выполнил действие. Отдельно запрашивать согласие на повтор.",
         "limit": "Нужны правила тихих часов и тест реальной доставки на iPhone.",
-        "source": "https://github.com/djd1m/tarelka/blob/main/docs/mockups/feature-board-2026-12-17/sources/release.md"
+        "source": "https://github.com/djd1m/tarelka/blob/main/docs/operations/release-audit-2026-12-23.md",
+        "proof": "В Chromium и WebKit прошли 32 сценария карточек и 29 проверок настроек. Системные разрешения имитировали. Доставку на физический iPhone ещё предстоит проверить."
       },
       {
         "title": "Отчёты партнёров",
         "level": 3,
         "use": "Разделять первые покупки и продления, связывать их с выданным кодом.",
         "limit": "Сверить возвраты, комиссии и права доступа на данных своего проекта. Реальные выплаты не проверялись.",
-        "source": "https://github.com/djd1m/tarelka/blob/main/docs/mockups/feature-board-2026-12-17/sources/release.md"
+        "source": "https://github.com/djd1m/tarelka/blob/main/docs/operations/release-audit-2026-12-23.md",
+        "proof": "В деморежиме проверили путь от приглашения до начисления комиссии и частичного возврата. Реальных списаний не проводили."
       },
       {
         "title": "Удаление фотографий",
         "level": 3,
         "use": "При удалении аккаунта убирать оригинал и обработанную копию. При сбое повторять задание.",
         "limit": "Проверено в изолированном S3-совместимом хранилище. Отдельно проверить версии объектов и резервные копии.",
-        "source": "https://github.com/djd1m/tarelka/blob/main/docs/operations/release-audit-2026-12-23.md"
+        "source": "https://github.com/djd1m/tarelka/blob/main/docs/operations/release-audit-2026-12-23.md",
+        "proof": "В изолированном хранилище RustFS проверили физическое удаление объектов. Рабочие фотографии и резервные копии не затрагивали."
+      }
+    ],
+    "highlights": [
+      {
+        "date": "9 декабря",
+        "title": "Фотодневник и бесплатные попытки",
+        "text": "В тёмном дневнике можно открыть снимок и вернуться к разбору блюда. Доступны десять бесплатных попыток за всё время.",
+        "url": "https://github.com/djd1m/tarelka/blob/5895632f2eed0703bf899398ac77409342197984/docs/operations/diary-dark-theme-release-2026-12-09.md"
+      },
+      {
+        "date": "16 декабря",
+        "title": "Напоминания для всех",
+        "text": "Вечером разовые напоминания стали доступны и гостям. Появились таймер «Готовлю», повтор по будням и отчёты по партнёрским кодам. К утру 17 декабря доступны 15 из 16 направлений.",
+        "url": "https://github.com/djd1m/tarelka/blob/48b9ae60a83d9b24e5904bea38f59b3cf35d5c62/docs/mockups/feature-board-2026-12-17/sources/release.md"
+      },
+      {
+        "date": "23 декабря",
+        "title": "Проверка перед запуском",
+        "text": "Прошли 1 075 модульных и защитных тестов и 507 интеграционных. На стенде проверили удаление фото, партнёрский сценарий с частичным возвратом и смену магазина в «Ленте». Платежи остались в деморежиме.",
+        "url": "https://github.com/djd1m/tarelka/blob/main/docs/operations/release-audit-2026-12-23.md"
       }
     ]
   }
