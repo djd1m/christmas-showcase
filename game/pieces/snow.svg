@@ -1,0 +1,29 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <title>Снежинка</title>
+  <defs>
+    <linearGradient id="ice" x1="0" x2=".95" y1="0" y2="1">
+      <stop stop-color="#f6ffff"/><stop offset=".43" stop-color="#a8f4ff"/><stop offset="1" stop-color="#32bafe"/>
+    </linearGradient>
+    <path id="ray" d="M45 50V32l-11-8q-4-4 0-8 3-3 7 0l4 4V9q0-6 5-6t5 6v11l5-4q4-3 7 1t-1 7l-11 8v18Z"/>
+    <g id="arm">
+      <use xlink:href="#ray" fill="url(#ice)" stroke="#d6ffff" stroke-width="2.5"/>
+      <path d="M50 46V30l15-11-12 13v13ZM50 27l3-5V8Z" fill="#309af4"/>
+      <path d="M48 23V8m-11 11 8 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="rays">
+      <use xlink:href="#ray"/><use xlink:href="#ray" transform="rotate(60 50 50)"/>
+      <use xlink:href="#ray" transform="rotate(120 50 50)"/><use xlink:href="#ray" transform="rotate(180 50 50)"/>
+      <use xlink:href="#ray" transform="rotate(240 50 50)"/><use xlink:href="#ray" transform="rotate(300 50 50)"/>
+    </g>
+  </defs>
+  <g transform="translate(0 -1)">
+    <use xlink:href="#rays" transform="translate(0 2)" stroke="#147bd3" stroke-width="5" stroke-linejoin="round"/>
+    <use xlink:href="#arm"/><use xlink:href="#arm" transform="rotate(60 50 50)"/>
+    <use xlink:href="#arm" transform="rotate(120 50 50)"/><use xlink:href="#arm" transform="rotate(180 50 50)"/>
+    <use xlink:href="#arm" transform="rotate(240 50 50)"/><use xlink:href="#arm" transform="rotate(300 50 50)"/>
+    <path d="M50 31 66 40v20L50 69 34 60V40Z" fill="#37c4fc" stroke="#e4ffff" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M50 34 63 42 50 50 37 42Z" fill="white"/>
+    <path d="M50 66 37 58V42l13 8Z" fill="#99f9ff"/>
+    <path d="m50 40 9 10-9 10-9-10Z" fill="url(#ice)"/>
+  </g>
+</svg>

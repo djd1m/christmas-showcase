@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Снежный город · Три игровых макета</title>
+    <meta name="theme-color" content="#091834" />
+    <link rel="icon" href="pieces/snow.svg" />
+    <link rel="stylesheet" href="winter.css" />
+  </head>
+  <body>
+    <svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
+      <defs>
+        <symbol id="cube" viewBox="0 0 24 24">
+          <path
+            d="M12 2 22 7.5v9L12 22 2 16.5v-9L12 2ZM2 7.5 12 13l10-5.5M12 13v9M7 5l10 5.3"
+          />
+        </symbol>
+        <symbol id="light" viewBox="0 0 24 24">
+          <path
+            d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9H9Zm1 3h4M12 18v-6l-2-2m2 2 2-2"
+          />
+        </symbol>
+        <symbol id="x" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M6 18 18 6" />
+        </symbol>
+        <symbol id="right" viewBox="0 0 24 24">
+          <path d="m9 5 7 7-7 7" />
+        </symbol>
+        <symbol id="left" viewBox="0 0 24 24">
+          <path d="m15 5-7 7 7 7" />
+        </symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path d="M4 9h4l5-4v14l-5-4H4zM16 9q3 3 0 6M19 6q6 6 0 12" />
+        </symbol>
+        <symbol id="silent" viewBox="0 0 24 24">
+          <path d="M4 9h4l5-4v14l-5-4H4zM16 10l5 5m0-5-5 5" />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="sky" aria-hidden="true"></div>
+    <div id="snowfall" aria-hidden="true"></div>
+    <header>
+      <a href="../" class="brand"
+        ><img src="pieces/snow.svg" alt="" /> Снежный город</a
+      >
+      <nav aria-label="Игровые макеты">
+        <a href="#A"><b>A</b>Три в ряд</a>
+        <a href="#B"><b>B</b>Экспресс</a>
+        <a href="#C"><b>C</b>Сдвиг</a>
+      </nav>
+      <div class="tools">
+        <button id="audio" aria-label="Включить звук">
+          <svg><use href="#silent" /></svg></button
+        ><button id="about">Об игре</button
+        ><a class="back" href="../">К витрине ↗</a>
+      </div>
+    </header>
+    <main>
+      <section id="play" class="glass">
+        <div class="status">
+          <span id="eyebrow"></span
+          ><button id="hint">
+            <svg><use href="#light" /></svg>Подсказка
+          </button>
+        </div>
+        <h1></h1>
+        <p id="task"></p>
+        <div id="board" role="group" aria-label="Игровое поле"></div>
+        <div class="below">
+          <span id="message" aria-live="polite"></span
+          ><button id="shuffle" aria-label="Другое поле" title="Другое поле">
+            ↻
+          </button>
+        </div>
+      </section>
+      <section class="city-side">
+        <button class="progress glass" id="view">
+          <svg><use href="#cube" /></svg><span>Город 3D</span
+          ><strong id="score"></strong>
+        </button>
+        <div id="goal" class="glass">
+          <div class="head">
+            <span class="dot"></span><b id="owner"></b><span id="state"></span>
+          </div>
+          <h2 id="house"></h2>
+          <p id="block"></p>
+          <div id="lights"></div>
+          <button id="go">
+            Посмотреть в городе <svg><use href="#right" /></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+    <dialog id="map" aria-labelledby="map-title">
+      <div class="topline">
+        <h2 id="map-title">Город 3D</h2>
+        <span id="total"></span
+        ><button class="close" aria-label="Закрыть">
+          <svg><use href="#x" /></svg>
+        </button>
+      </div>
+      <div class="map-grid">
+        <div id="viewport">
+          <div id="render"></div>
+          <span class="guide">Тяните для поворота · Выберите дом</span>
+        </div>
+        <aside>
+          <div id="districts"></div>
+          <div id="lots"></div>
+          <div id="place"></div>
+        </aside>
+      </div>
+    </dialog>
+    <dialog id="info" aria-labelledby="info-title">
+      <div class="topline">
+        <h2 id="info-title">Как зажечь город</h2>
+        <button class="close" aria-label="Закрыть">
+          <svg><use href="#x" /></svg>
+        </button>
+      </div>
+      <article>
+        <p>
+          Три квартала, по шесть домов в каждом. Решите головоломку, чтобы
+          зажечь окна одного дома. За каждым зданием стоит блок из Clipmkr,
+          «Суфлёра» или «Тарелки».
+        </p>
+        <h3>Три игровых макета</h3>
+        <p>
+          <b>A · Огни города.</b> Меняйте соседние фишки местами. Соберите три
+          одинаковые по горизонтали или вертикали.
+        </p>
+        <p>
+          <b>B · Рейс за подарками.</b> Отправляйте грузы одним касанием.
+          Нажмите на группу из четырёх или более одинаковых фишек. Они должны
+          соприкасаться сторонами.
+        </p>
+        <p>
+          <b>C · Хрустальный шар.</b> Сдвиньте целый ряд на одну клетку.
+          Соберите вертикаль из трёх одинаковых фишек. Крайняя фишка переходит
+          на другой конец ряда.
+        </p>
+        <p>
+          В каждом варианте вас ждёт ход с решением. Подсказка бесплатная.
+          Прогресс у каждого макета свой и сохраняется до перезагрузки страницы.
+        </p>
+        <a href="../">Вернуться к витрине ↗</a>
+      </article>
+    </dialog>
+    <script src="../data.js"></script>
+    <script type="module" src="winter.js"></script>
+  </body>
+</html>

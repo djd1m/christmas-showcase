@@ -12,6 +12,10 @@
 | [Суфлёр](https://sufler.site/) | [Ответ с источником, материалы для бота, установка и альбом из четырёх экранов](https://djd1m.github.io/christmas-showcase/#A/demo/rag) | [Фичаборд](https://djd1m.github.io/christmas-showcase/boards/rag/index.html) |
 | [Тарелка](https://тарелка.site/) | [Напоминания, фотодневник и кабинет партнёра](https://djd1m.github.io/christmas-showcase/#A/demo/tarelka) | [Фичаборд](https://djd1m.github.io/christmas-showcase/boards/tarelka/index.html) |
 
+## Снежный город
+
+[Сравнить три игровых макета](https://djd1m.github.io/christmas-showcase/game/) · [Рассмотреть 18 домов в 3D](https://djd1m.github.io/christmas-showcase/game/#city) · [Правила и план разработки](game/README.md)
+
 ## Библиотека блоков
 
 [Карточки](https://djd1m.github.io/christmas-showcase/#A/cards/all) объединяют 18 блоков. Цвет и подпись указывают на проект, тег описывает назначение. Фильтры по проекту и зрелости сохраняются при переходе между карточками и графом. Ссылку с фильтрами можно скопировать из адресной строки.
