@@ -4,13 +4,29 @@
 
 **[A · Лес](https://djd1m.github.io/christmas-showcase/index.html#A)　[B · Открытка](https://djd1m.github.io/christmas-showcase/index.html#B)　[C · Кино](https://djd1m.github.io/christmas-showcase/index.html#C)**
 
-Итоги с 23 октября по 23 декабря. В шапке страницы можно выбрать оформление. При переключении в адресе сохраняется выбранный вариант. Иллюстрация открывает демонстрацию. Кнопка «Фичаборд» ведёт к результатам, «Блоки» показывает рекомендации по переносу.
+Итоги с 23 октября по 23 декабря. Переключатель A/B/C меняет оформление и сохраняет выбор в адресе. Нажмите на иллюстрацию проекта, чтобы открыть демо. Название домена ведёт в сам сервис.
 
-| Проект | Демонстрация | Результаты |
+| Сервис | Демо в витрине | Результаты |
 |---|---|---|
-| [Clipmkr](https://github.com/djd1m/clipmkr) | [Видеотур](https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/index.html) | [Фичаборд](https://djd1m.github.io/christmas-showcase/boards/clip/index.html) |
-| [Суфлёр](https://github.com/djd1m/rag-sales-chatbase) | [Виджет](assets/widget.png) | [Фичаборд](https://djd1m.github.io/christmas-showcase/boards/rag/index.html) |
-| [Тарелка](https://github.com/djd1m/tarelka) | [Сценарии напоминаний](https://raw.githack.com/djd1m/tarelka/main/docs/mockups/push-smart-2026-12-16/index.html) | [Фичаборд](https://djd1m.github.io/christmas-showcase/boards/tarelka/index.html) |
+| [Clipmkr](https://clipmkr.ru/) | [Семь роликов с русскими субтитрами, 2 мин 46 с](https://djd1m.github.io/christmas-showcase/#A/demo/clip) | [Фичаборд](https://djd1m.github.io/christmas-showcase/boards/clip/index.html) |
+| [Суфлёр](https://sufler.site/) | [Ответ с источником, материалы для бота, установка и альбом из четырёх экранов](https://djd1m.github.io/christmas-showcase/#A/demo/rag) | [Фичаборд](https://djd1m.github.io/christmas-showcase/boards/rag/index.html) |
+| [Тарелка](https://тарелка.site/) | [Напоминания, фотодневник и кабинет партнёра](https://djd1m.github.io/christmas-showcase/#A/demo/tarelka) | [Фичаборд](https://djd1m.github.io/christmas-showcase/boards/tarelka/index.html) |
+
+## Библиотека блоков
+
+[Карточки](https://djd1m.github.io/christmas-showcase/#A/cards/all) объединяют 18 блоков. Цвет и подпись указывают на проект, тег описывает назначение. Фильтры по проекту и зрелости сохраняются при переходе между карточками и графом. Ссылку с фильтрами можно скопировать из адресной строки.
+
+На [графе](https://djd1m.github.io/christmas-showcase/#A/graph/all) сплошные линии ведут к исходному проекту. Пунктиром отмечены 15 предложенных сочетаний. Выберите проект, чтобы подсветить его блоки, или откройте отдельный блок, чтобы увидеть условия переноса, подтверждение оценки и связанные блоки.
+
+[![Граф блоков](previews/graph.png)](https://djd1m.github.io/christmas-showcase/#A/graph/all)
+
+### Как подобрать блоки под задачу
+
+Откройте [Advisor](https://djd1m.github.io/christmas-showcase/#A/advisor), опишите нужные действия или выберите пример «Видео по подписке». Advisor предложит последовательность сборки, укажет причины выбора и ограничения. Кнопка «Скачать план» сохраняет задачу, рекомендации и ссылки на источники в TXT.
+
+Подбор выполняется в браузере по словарю и правилам из `advisor.js`. Текст остаётся в памяти вкладки до перезагрузки. Внешние модели и ключи API не требуются. Если совпадений мало, разделите задачу на короткие запросы. После изменения состава каталога проверьте названия в правилах Advisor, теги и связи в `graph.js` и значки в `library.js`.
+
+[Снимок карточек](previews/cards.png) · [Пример подбора](previews/advisor.png)
 
 ## Как читать оценки
 
@@ -23,10 +39,10 @@
 
 ## Источники и запуск
 
-Материалы взяты из трёх указанных выше репозиториев и их опубликованных демонстраций. Права на исходные материалы остаются у правообладателей. Для Clipmkr использованы [запись с субтитрами](https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/video/01-auto-zoom.mp4) и [макет](https://github.com/djd1m/clipmkr/tree/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/design/screenshots). Для «Суфлёра» использованы [экраны тестовой сборки](https://github.com/djd1m/rag-sales-chatbase/tree/a4283c1f82196a999ecd416360fc55233e4df296/docs/ui-ux/modernization-validation-2026-11-25), для «Тарелки» — [макеты](https://github.com/djd1m/tarelka/tree/48b9ae60a83d9b24e5904bea38f59b3cf35d5c62/docs/mockups/push-smart-2026-12-16). Шрифты [Onest](assets/OFL-Onest.txt) и [Unbounded](assets/OFL-Unbounded.txt) распространяются по SIL OFL 1.1.
+[Демонстрационные материалы и их источники](assets/demos/README.md) взяты из [Clipmkr](https://github.com/djd1m/clipmkr), [Суфлёра](https://github.com/djd1m/rag-sales-chatbase) и [Тарелки](https://github.com/djd1m/tarelka). Макеты работают на тестовых данных. Права на исходные материалы остаются у правообладателей. Шрифты [Onest](assets/OFL-Onest.txt) и [Unbounded](assets/OFL-Unbounded.txt) распространяются по SIL OFL 1.1.
 
 Для локального просмотра запустите `python3 -m http.server 8080 --bind 127.0.0.1` в корне и откройте [localhost](http://127.0.0.1:8080/). Сборка и ключи не нужны.
 
 После изменения реестров в папке `boards` обновите сводку командой `python3 scripts/refresh.py`. Скрипт проверит контрольные суммы досок и соответствие счётчиков.
 
-Для проверки интерфейса в окружении с Playwright, Chromium и WebKit запустите `node scripts/verify.mjs`. Чтобы проверить опубликованную версию, передайте её полный URL первым аргументом.
+Для проверки интерфейса в окружении с Playwright, Chromium и WebKit запустите `node scripts/verify.mjs http://127.0.0.1:8080/`. Чтобы проверить опубликованную версию, передайте её полный URL первым аргументом.

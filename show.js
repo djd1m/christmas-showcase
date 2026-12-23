@@ -4,36 +4,25 @@ const projects = [
     id: 'clip',
     repo: 'clipmkr',
     name: 'Clipmkr',
+    domain: 'clipmkr.ru',
     copy: 'Превращает длинное видео в короткие вертикальные клипы с субтитрами.',
-    label: 'Смотреть · 0:17',
-    demo: 'https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/index.html',
-    steps: [['clip', 'Из записи Zoom в вертикальный клип']],
+    label: '7 видео · 2:46',
   },
   {
     id: 'rag',
     repo: 'rag-sales-chatbase',
     name: 'Суфлёр',
+    domain: 'sufler.site',
     copy: 'Отвечает покупателям по материалам сайта и показывает источник ответа.',
-    label: 'Пример чата',
-    demo: 'https://raw.githack.com/djd1m/rag-sales-chatbase/a4283c1f82196a999ecd416360fc55233e4df296/docs/ui-ux/chatbase-comparison-2026-11-25/prototype.html',
-    steps: [
-      ['widget', 'Покупатель узнаёт стоимость доставки'],
-      ['dashboard', 'Владелец управляет ботом'],
-      ['install', 'Виджет подключается к сайту'],
-    ],
+    label: '4 демо',
   },
   {
     id: 'tarelka',
     repo: 'tarelka',
     name: 'Тарелка',
+    domain: 'тарелка.site',
     copy: 'Распознаёт еду по фото, считает калории и помогает вести дневник питания.',
-    label: 'Посмотреть макет',
-    demo: 'https://raw.githack.com/djd1m/tarelka/48b9ae60a83d9b24e5904bea38f59b3cf35d5c62/docs/mockups/push-smart-2026-12-16/index.html',
-    steps: [
-      ['mobile-camera', 'Наводим камеру на блюдо'],
-      ['mobile', 'Получаем расчёт и выбираем напоминание'],
-      ['mobile-cook', 'Ставим таймер на 15 минут'],
-    ],
+    label: '3 демо',
   },
 ];
 const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
@@ -198,8 +187,8 @@ function art(i) {
     '<path d="M0 187 Q99 157 230 190T400 169V208H0Z" fill="#fff4dc"/></svg>'
   );
 }
-let look = ['A', 'B', 'C'].includes(location.hash.slice(1))
-    ? location.hash.slice(1)
+let look = ['A', 'B', 'C'].includes(location.hash.slice(1).split('/')[0])
+    ? location.hash.slice(1, 2)
     : 'A',
   current = 0;
 function selectTheme(v) {
@@ -271,16 +260,15 @@ function draw() {
               '</span>' +
               q.name +
               '</button>'
-            : '<span class="number">0' +
-              (i + 1) +
-              '</span><h2>' +
-              q.name +
-              '</h2>') +
+            : '<h2>' + q.name + '</h2>') +
+          siteLink(i) +
           '<p>' +
           q.copy +
           '</p><div class="links"><a href="boards/' +
           q.id +
-          '/index.html">Фичаборд <span class="arrow">↗</span></a><button onclick="modules(' +
+          '/index.html">Фичаборд ↗</a>' +
+          (cinema ? '<button onclick="demo(' + i + ')">▶ Демо</button>' : '') +
+          '<button class="card-blocks" onclick="modules(' +
           i +
           ')">Блоки · ' +
           facts[i].blocks.length +
@@ -305,33 +293,53 @@ function draw() {
   for (const btn of $('looks').children)
     btn.setAttribute('aria-pressed', String(look === btn.dataset.theme));
 }
-window.addEventListener('hashchange', () => {
-  if (['#A', '#B', '#C'].includes(location.hash))
-    selectTheme(location.hash.slice(1));
-});
 const modal = $('modal');
-function openPanel(title, body) {
+function siteLink(i) {
+  const p = projects[i];
+  return (
+    '<a class="live-site" target="_blank" rel="noopener noreferrer" href="https://' +
+    p.domain +
+    '/"><span></span>' +
+    p.domain +
+    ' ↗</a>'
+  );
+}
+function setRoute(route) {
+  history.replaceState(null, '', '#' + look + (route ? '/' + route : ''));
+}
+function openPanel(title, body, kind = 'overview', route = kind, actions = '') {
+  disposeGraph();
+  modal.className = kind;
   $('heading').textContent = title;
+  $('actions').innerHTML = actions;
   $('content').innerHTML = body;
   if (!modal.open) modal.showModal();
-  else $('bar').querySelector('button').focus({ preventScroll: true });
+  $('heading').focus({ preventScroll: true });
   modal.scrollTop = 0;
+  setRoute(route);
 }
-modal.onclose = () => {
+modal.addEventListener('close', () => {
+  if (modal.open) return;
   $('content').replaceChildren();
-};
-modal.onclick = (e) => {
-  if (e.target === modal) {
-    const r = modal.getBoundingClientRect();
+  $('actions').replaceChildren();
+  if (
+    location.hash.includes('/') ||
+    !['#A', '#B', '#C'].includes(location.hash)
+  )
+    setRoute('');
+});
+for (const el of [modal, $('block-detail')])
+  el.onclick = (e) => {
+    if (e.target !== el) return;
+    const r = el.getBoundingClientRect();
     if (
       e.clientX < r.left ||
       e.clientX > r.right ||
       e.clientY < r.top ||
       e.clientY > r.bottom
     )
-      modal.close();
-  }
-};
+      el.close();
+  };
 function external(url, name) {
   return (
     '<a rel="noopener noreferrer" target="_blank" href="' +
@@ -341,40 +349,22 @@ function external(url, name) {
     ' ↗</a>'
   );
 }
-function demo(i, j = 0) {
-  const q = projects[i],
-    n = q.steps.length,
-    [src, caption] = q.steps[j];
+function demo(i = 0) {
+  const q = projects[i];
   openPanel(
-    q.name + ' · ' + (i ? 'Экраны проекта' : 'Демо 0:17'),
-    '<div class="med">' +
-      (i
-        ? '<img alt="' + caption + '" src="assets/' + src + '.png">'
-        : '<video controls playsinline preload="metadata" poster="assets/clip.png" src="assets/clip.mp4"><track kind="captions" srclang="ru" label="Русский" src="assets/clip.ru.vtt" default></video>') +
-      '</div>' +
-      (i
-        ? '<div class="switch"><button aria-label="Назад" onclick="demo(' +
-          i +
-          ',' +
-          ((j + n - 1) % n) +
-          ')">←</button><span>' +
-          (j + 1) +
-          ' / ' +
-          n +
-          '　' +
-          caption +
-          '</span><button aria-label="Дальше" onclick="demo(' +
-          i +
-          ',' +
-          ((j + 1) % n) +
-          ')">→</button></div>'
-        : '<p class="sub">' + caption + '</p>') +
-      '<div class="links">' +
-      external(q.demo, i ? 'Интерактивный макет' : 'Все 7 глав') +
-      '<button onclick="overview(' +
+    'Демо · ' + q.name,
+    '<div id="gallery"></div><div class="links gallery-links">' +
+      siteLink(i) +
+      '<a href="boards/' +
+      q.id +
+      '/index.html">Фичаборд ↗</a><button onclick="modules(' +
       i +
-      ')">Итоги проекта →</button></div>',
+      ')">Блоки проекта →</button></div>',
+    'gallery',
+    'demo/' + q.id,
+    tabs(i, 'demo'),
   );
+  window.renderDemos($('gallery'), { project: i });
 }
 function tabs(i, fun) {
   return (
@@ -394,90 +384,6 @@ function tabs(i, fun) {
       )
       .join('') +
     '</div>'
-  );
-}
-function modules(i = -1, level = 0) {
-  const blocks = facts.flatMap((f, j) =>
-    i < 0 || i === j
-      ? f.blocks.map((b) => ({ ...b, owner: projects[j].name }))
-      : [],
-  );
-  const filtered = blocks.filter((b) => !level || level === b.level);
-  const scope =
-    '<div class="tabs"><button aria-pressed="' +
-    (i === -1) +
-    '" onclick="modules()">Все</button>' +
-    projects
-      .map(
-        (q, j) =>
-          '<button aria-pressed="' +
-          (j === i) +
-          '" onclick="modules(' +
-          j +
-          ')">' +
-          q.name +
-          '</button>',
-      )
-      .join('') +
-    '</div>';
-  const labels = [
-    'Все уровни',
-    '1 · Макет',
-    '2 · Реализация',
-    '3 · Сценарии',
-    '4 · Эксплуатация',
-  ];
-  const options = labels
-    .map(
-      (x, j) =>
-        '<option value="' +
-        j +
-        '" ' +
-        (j === level ? 'selected' : '') +
-        '>' +
-        x +
-        '</option>',
-    )
-    .join('');
-  const list = filtered
-    .map(
-      (b) =>
-        '<div class="block"><small>' +
-        b.owner +
-        '　·　' +
-        b.level +
-        ' / 4　' +
-        '●'.repeat(b.level) +
-        '○'.repeat(4 - b.level) +
-        '</small><br><b>' +
-        b.title +
-        '</b><p>' +
-        b.use +
-        '</p><details><summary>Что проверено и как перенести</summary><p>' +
-        b.proof +
-        '</p><p>' +
-        b.limit +
-        '</p>' +
-        external(b.source, 'Основание оценки') +
-        '</details></div>',
-    )
-    .join('');
-  openPanel(
-    'Библиотека блоков',
-    scope +
-      '<div class="sort"><select aria-label="Зрелость блока" onchange="modules(' +
-      i +
-      ',Number(this.value))">' +
-      options +
-      '</select><span>Показано ' +
-      filtered.length +
-      ' из ' +
-      blocks.length +
-      '</span></div>' +
-      (list ||
-        '<p class="sub">В этой группе нет блоков выбранного уровня.</p><button class="cta" onclick="modules(' +
-          i +
-          ')">Показать все уровни</button>'),
   );
 }
 function overview(i = 0) {
@@ -508,8 +414,11 @@ function overview(i = 0) {
       q.id +
       '/feature-board-onepager.pdf">PDF ↗</a>' +
       external('https://github.com/djd1m/' + q.repo, 'GitHub') +
+      siteLink(i) +
       '</div></div>' +
       highlights,
+    'overview',
+    'overview/' + q.id,
   );
 }
 draw();

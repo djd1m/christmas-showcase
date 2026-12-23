@@ -71,8 +71,7 @@ header b,
 footer,
 #looks,
 .links,
-#bar,
-.switch {
+#bar {
   display: flex;
   align-items: center;
   gap: 24px;
@@ -209,12 +208,6 @@ h3 {
 .arrow {
   font-size: 18px;
 }
-.number {
-  font: 500 12px Wide;
-  float: right;
-  opacity: 0.65;
-  padding-top: 6px;
-}
 footer.wrap {
   justify-content: space-between;
   color: var(--faint);
@@ -234,7 +227,7 @@ footer.wrap {
   font-size: 14px;
   font-weight: 560;
 }
-button[aria-pressed='true']:not(.pick),
+:is(#looks, .tabs) button[aria-pressed='true'],
 .cta,
 .cta:hover {
   background: var(--accent);
@@ -244,36 +237,6 @@ button[aria-pressed='true']:not(.pick),
   padding: 0 19px;
   border-radius: 12px;
   font-weight: 620;
-}
-.med {
-  background: #10141a;
-  border-radius: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  margin-top: 12px;
-}
-.med img,
-.med video {
-  width: 100%;
-  max-height: 54vh;
-  object-fit: contain;
-  display: block;
-}
-.med img {
-  width: auto;
-  max-width: 100%;
-}
-.switch {
-  justify-content: space-between;
-  gap: 8px;
-  text-align: center;
-  font-size: 14px;
-}
-.switch button {
-  min-width: 44px;
-  font-size: 22px;
 }
 dialog {
   border: 1px solid var(--line);
@@ -342,15 +305,6 @@ dialog .links {
   border: 1px solid var(--line);
   border-radius: 25px;
 }
-details {
-  margin-top: 8px;
-}
-summary {
-  cursor: pointer;
-  color: var(--accent);
-  font-size: 14px;
-  padding: 10px 0;
-}
 #content a {
   color: var(--accent);
 }
@@ -399,10 +353,6 @@ body.B {
   font:
     600 34px/1.12 Georgia,
     serif;
-}
-.B .number {
-  color: var(--accent);
-  opacity: 1;
 }
 .B .label {
   background: #a72621;
@@ -513,9 +463,6 @@ body.C {
   .info p {
     font-size: 14px;
   }
-  .number {
-    display: none;
-  }
   .C .hero {
     gap: 16px;
     grid-template-columns: 43% 54%;
@@ -590,9 +537,6 @@ body.C {
   .info p {
     margin-bottom: 13px;
   }
-  .number {
-    display: block;
-  }
   footer.wrap {
     flex-direction: column-reverse;
     gap: 15px;
@@ -620,9 +564,6 @@ body.C {
   #bar h2 {
     font-size: 17px;
   }
-  .switch {
-    font-size: 12px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -637,10 +578,6 @@ body.C {
   flex: 1;
   display: flex;
   flex-direction: column;
-}
-.info .number {
-  align-self: flex-end;
-  height: 0;
 }
 .info .links {
   margin-top: auto;
@@ -702,25 +639,6 @@ body.C {
 }
 .links a:first-child {
   color: var(--accent);
-}
-.sort {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 14px;
-  color: var(--faint);
-  margin: 14px 0;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.sort select {
-  background: var(--paper);
-  color: var(--ink);
-  padding: 10px;
-  font: inherit;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  min-height: 44px;
 }
 @media (min-width: 950px) {
   .B .card:not(:first-child) .pic svg {
