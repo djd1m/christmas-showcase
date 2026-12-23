@@ -104,10 +104,9 @@ $('#audio').onclick = () => {
   context.resume();
   sound = !sound;
   $('#audio').innerHTML = icon(sound ? 'sound' : 'silent');
-  $('#audio').setAttribute(
-    'aria-label',
-    sound ? 'Выключить звук' : 'Включить звук',
-  );
+  const title = sound ? 'Выключить звуки ходов' : 'Включить звуки ходов';
+  $('#audio').title = title;
+  $('#audio').setAttribute('aria-label', title);
   chime();
 };
 function progress() {

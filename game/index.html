@@ -6,7 +6,7 @@
     <title>Снежный город · Рождественская игра</title>
     <meta name="theme-color" content="#091834" />
     <link rel="icon" href="pieces/snow.svg" />
-    <link rel="stylesheet" href="winter.css?v=2" />
+    <link rel="stylesheet" href="winter.css?v=3" />
   </head>
   <body>
     <svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
@@ -30,6 +30,11 @@
         <symbol id="left" viewBox="0 0 24 24">
           <path d="m15 5-7 7 7 7" />
         </symbol>
+        <symbol id="note" viewBox="0 0 24 24">
+          <path d="M9 17V6l12-3v11M9 10l12-3" />
+          <ellipse cx="6" cy="17.5" rx="3" ry="2.5" />
+          <ellipse cx="18" cy="14.5" rx="3" ry="2.5" />
+        </symbol>
         <symbol id="sound" viewBox="0 0 24 24">
           <path d="M4 9h4l5-4v14l-5-4H4zM16 9q3 3 0 6M19 6q6 6 0 12" />
         </symbol>
@@ -50,7 +55,48 @@
         <button data-chapter="2"><b>3</b>Сдвиг</button>
       </nav>
       <div class="tools">
-        <button id="audio" aria-label="Включить звук">
+        <div class="music-controls">
+          <button
+            id="music"
+            data-music
+            aria-label="Рождественская музыка"
+            aria-pressed="false"
+            title="Включить музыку"
+          >
+            <svg aria-hidden="true"><use href="#note" /></svg
+            ><span>Музыка</span>
+          </button>
+          <button
+            id="mix"
+            aria-expanded="false"
+            aria-controls="volume-panel"
+            aria-label="Громкость музыки"
+            title="Громкость музыки"
+          >
+            <svg aria-hidden="true"><use href="#right" /></svg>
+          </button>
+          <div id="volume-panel" hidden>
+            <label for="music-volume"
+              >Громкость музыки
+              <output id="music-level" for="music-volume">65%</output></label
+            >
+            <input
+              id="music-volume"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="65"
+            />
+            <small>«Снежный город» · 1 мин 36 с</small>
+          </div>
+          <span id="music-status" role="status"></span>
+        </div>
+        <button
+          id="audio"
+          aria-label="Включить звуки ходов"
+          title="Включить звуки ходов"
+        >
           <svg><use href="#silent" /></svg></button
         ><button id="about">Об игре</button
         ><a class="back" href="../">К витрине ↗</a>
@@ -96,7 +142,15 @@
     <dialog id="map" aria-labelledby="map-title">
       <div class="topline">
         <h2 id="map-title">Город 3D</h2>
-        <span id="total"></span
+        <span id="total"></span>
+        <button
+          data-music
+          class="city-music"
+          aria-pressed="false"
+          aria-label="Рождественская музыка"
+          title="Включить музыку"
+        >
+          <svg aria-hidden="true"><use href="#note" /></svg></button
         ><button class="close" aria-label="Закрыть">
           <svg><use href="#x" /></svg>
         </button>
@@ -166,6 +220,11 @@
           один ход. При ошибке можно пробовать снова, сменить поле кнопкой ↻ или
           взять подсказку.
         </p>
+        <p>
+          <b>Музыка и эффекты.</b> Нажмите на ноты, чтобы включить
+          рождественскую мелодию. Стрелка рядом открывает громкость. Динамик
+          управляет звуками ходов.
+        </p>
         <p id="saving"></p>
         <div class="actions">
           <a href="../">К витрине ↗</a
@@ -174,6 +233,7 @@
       </article>
     </dialog>
     <script src="../data.js"></script>
-    <script type="module" src="winter.js?v=2"></script>
+    <script type="module" src="winter.js?v=3"></script>
+    <script type="module" src="music.js"></script>
   </body>
 </html>
