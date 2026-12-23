@@ -1,5 +1,6 @@
 import { chromium, webkit } from 'playwright';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 const url = process.argv[2] || new URL('../index.html', import.meta.url).href;
 const remote = !url.startsWith('file:');
 await Promise.all(
@@ -112,6 +113,31 @@ await Promise.all(
           p.locator('.adv-download').click(),
         ]);
         assert.equal(file.suggestedFilename(), 'advisor-plan.txt');
+        const plan = await readFile(await file.path(), 'utf8');
+        const references = await p
+          .locator('.adv-skill')
+          .evaluateAll((links) =>
+            links.map((a) => ({ url: a.href, action: a.title })),
+          );
+        assert.equal(references.length, 4);
+        const steps = plan.split(/\r?\n\d+\. /).slice(1);
+        assert.equal(steps.length, references.length);
+        for (const [i, { url, action }] of references.entries()) {
+          const name = [
+            'ddia-transaction-isolation-choice',
+            'api-design',
+            '12factor-concurrency-process-model',
+            'playwright-testing',
+          ][i];
+          assert(url.startsWith('https://github.com/djd1m/dz-harness/blob/'));
+          assert(url.endsWith('/' + name + '/SKILL.md'));
+          assert(
+            action &&
+              steps[i].includes(
+                ['Навык dz-harness · ' + name, action, url].join('\r\n'),
+              ),
+          );
+        }
         await p.locator('.adv-input').fill('лесная земляника');
         await p.locator('.adv-go').click();
         await count('.adv-step', 0);

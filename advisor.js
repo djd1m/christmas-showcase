@@ -170,6 +170,90 @@
     ],
   ];
 
+  // Pin references so an exported plan still describes the same skill after updates.
+  const harnessRevision = 'e7e560cf3caf3dc65619d457a53dbce9cb57fef0';
+  function skill(path, action) {
+    return {
+      name: path.split('/')[1],
+      action,
+      url: `https://github.com/djd1m/dz-harness/blob/${harnessRevision}/packages/skills-${path}/SKILL.md`,
+    };
+  }
+  const skills = {
+    mail: skill(
+      'devops/security-audit',
+      'Проверьте срок действия ссылки, привязку к адресу и защиту от повторного использования.',
+    ),
+    legal: skill(
+      'devops/frontend-implementation',
+      'Соберите страницу документа с выбором редакции, оглавлением и печатью.',
+    ),
+    refer: skill(
+      'pm/growth-loops',
+      'Опишите путь от приглашения до первой покупки и определите, когда засчитывать рекомендацию.',
+    ),
+    trial: skill(
+      'devops/redis-patterns',
+      'Выберите способ учёта лимита и проверьте, как счётчик ведёт себя при одновременных запросах.',
+    ),
+    packages: skill(
+      'book-ddia/ddia-transaction-isolation-choice',
+      'Выберите уровень изоляции транзакций, при котором два запроса не смогут списать последнюю попытку дважды.',
+    ),
+    upload: skill(
+      'devops/api-design',
+      'Опишите, как клиент узнаёт номер следующей части и безопасно повторяет загрузку после обрыва.',
+    ),
+    jobs: skill(
+      '12factor/12factor-concurrency-process-model',
+      'Вынесите обработку в отдельные рабочие процессы и определите, как менять их количество при росте очереди.',
+    ),
+    models: skill(
+      'book-ai-apps/aiagents-agent-fit-and-model-choice',
+      'Сравните модели по качеству, стоимости и задержке на одинаковом наборе запросов.',
+    ),
+    food: skill(
+      'book-ai-apps/aiagents-evaluation-design',
+      'Соберите набор размеченных снимков и оцените отдельно распознавание объекта и выбор записи в справочнике.',
+    ),
+    answers: skill(
+      'book-ai-apps/aiagents-knowledge-and-memory',
+      'Определите, какие сведения брать из базы знаний, а какие из истории диалога. Сохраняйте ссылку на найденный фрагмент.',
+    ),
+    versions: skill(
+      'book-ddia/ddia-data-model-selection',
+      'Спроектируйте связь между исходным файлом, версиями результата и текущей опубликованной версией.',
+    ),
+    refund: skill(
+      'devops/test-writer',
+      'Проверьте тестами, что при сбое попытка возвращается один раз, даже если сообщение об ошибке пришло повторно.',
+    ),
+    chat: skill(
+      'book-ai-apps/aiagents-agent-ux',
+      'Продумайте, как виджет показывает ожидание ответа, источник и переход к оператору.',
+    ),
+    support: skill(
+      'devops/database-review',
+      'Проверьте связи диалогов с пользователями и индексы для выдачи сообщений в правильном порядке.',
+    ),
+    notify: skill(
+      'devops/playwright-testing',
+      'Проверьте в браузере согласие, тихие часы и пропуск напоминания. Доставку push проверьте отдельно на устройстве.',
+    ),
+    export: skill(
+      'qe/qe-test-generation',
+      'Подготовьте проверки пустой выборки, повторяющихся имён файлов и недоступного файла в архиве.',
+    ),
+    partner: skill(
+      'pm/metrics-dashboard',
+      'Определите источники и формулы для первых оплат, продлений, возвратов и комиссии партнёра.',
+    ),
+    erase: skill(
+      'book-ddia/ddia-deriving-data-and-integration',
+      'Проследите, как удаление оригинала распространяется на миниатюры, кэш и другие копии.',
+    ),
+  };
+
   // Supplements are optional. A direct match always outranks a suggestion.
   const links = {
     refer: [
@@ -238,6 +322,7 @@
     id,
     title,
     stage,
+    skill: skills[id],
     strong: prefix(strong),
     a: prefix(a),
     b: prefix(b),
@@ -340,7 +425,7 @@
       '',
       'Порядок сборки',
     ];
-    selected.forEach(({ i, block, why, result }, n) => {
+    selected.forEach(({ i, block, why, result, skill }, n) => {
       lines.push(
         '',
         n + 1 + '. ' + block.title + ' · ' + projects[i].name,
@@ -351,6 +436,10 @@
         'Зрелость ' + block.level + '/4 · ' + levels[block.level],
         'Что проверено. ' + block.proof,
         'Условия переноса. ' + block.limit,
+        'Навык dz-harness · ' + skill.name,
+        skill.action,
+        skill.url,
+        'Источник оценки и фичаборд',
         block.source,
         'https://djd1m.github.io/christmas-showcase/boards/' +
           projects[i].id +
@@ -428,7 +517,7 @@
     const tools = el('div', 'toolbar');
     const save = el('button', 'download', '↓ Скачать план');
     save.type = 'button';
-    save.title = 'Локальный файл TXT с текстом задачи и рекомендациями';
+    save.title = 'План в TXT с рекомендациями и ссылками на навыки dz-harness';
     save.hidden = true;
     tools.append(status, save);
     root.append(form, tools, result);
@@ -500,7 +589,7 @@
         const grid = el('ol', 'steps');
         for (const [
           order,
-          { i, j, block, why, result: match },
+          { i, j, block, why, skill, result: match },
         ] of selected.entries()) {
           const item = el('li', 'step');
           item.dataset.project = projects[i].id;
@@ -515,6 +604,11 @@
             'role',
             why ? 'По ситуации' : 'Запрос · «' + match.hit + '»',
           );
+          const ref = el('a', 'skill', 'Навык · ' + skill.name + ' ↗');
+          ref.href = skill.url;
+          ref.target = '_blank';
+          ref.rel = 'noopener noreferrer';
+          ref.title = skill.action;
           const open = el('button', 'link', 'Как перенести ↗');
           open.type = 'button';
           open.setAttribute(
@@ -528,6 +622,7 @@
             el('h3', 'name', block.title),
             el('p', 'use', why || block.use),
             el('span', 'level', 'Зрелость · ' + levels[block.level]),
+            ref,
             open,
           );
           grid.append(item);

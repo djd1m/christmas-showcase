@@ -309,3 +309,15 @@
     grid-template-columns: 1fr;
   }
 }
+#content .adv-step .adv-skill {
+  max-width: 100%;
+  margin-top: 6px;
+  padding: 7px 0;
+  border-top: 1px solid #ffffff24;
+  justify-content: flex-start;
+  width: 100%;
+  color: #decaff;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
