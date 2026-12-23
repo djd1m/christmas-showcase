@@ -1,0 +1,319 @@
+{
+  "project": "Clipmkr",
+  "period": [
+    "2026-10-23",
+    "2026-12-23"
+  ],
+  "commit": "14dbd9cf741bd86549d543e7a4d43be555d24e5f",
+  "latest": "2026-12-02",
+  "tour": "https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/index.html",
+  "features": [
+    {
+      "group": "Запись и монтаж",
+      "title": "Нарезка по речи",
+      "date": "28 окт",
+      "status": "live",
+      "detail": "Облачный сервис распознал речь в 88-минутном видео и выбрал четыре фрагмента. Все четыре вертикальных клипа 1080 × 1920 воспроизвели в браузере, первый скачали.",
+      "limit": "Это один сквозной прогон. Время обработки и число удачных фрагментов зависят от записи.",
+      "step": "Сравнить подбор на интервью, вебинаре и записи с несколькими спикерами.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/launch-readiness-20261028/README.md",
+      "demo": null
+    },
+    {
+      "group": "Запись и монтаж",
+      "title": "Продолжение загрузки",
+      "date": "17 ноя",
+      "status": "live",
+      "detail": "После паузы можно поменять настройки клипов и продолжить передачу того же файла. Уже принятые части сохраняются.",
+      "limit": "Проверка с реальным S3 прошла на тестовой записи. Длинные файлы на 90 и 120 минут в этом прогоне не участвовали.",
+      "step": "Проверить паузу и возобновление на длинной записи после потери связи.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/upload-pause-preferences/08_qe_report.md",
+      "demo": null
+    },
+    {
+      "group": "Запись и монтаж",
+      "title": "Доступ к исходнику",
+      "date": "11 ноя",
+      "status": "live",
+      "detail": "Автор может посмотреть или скачать загруженное видео из кабинета и сверить исходный кадр с результатом нарезки.",
+      "limit": "Доступ зависит от владельца записи и наличия файла в хранилище.",
+      "step": "Проверить длинную перемотку и повторное скачивание на мобильном устройстве.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/original-video-access/08_qe_report.md",
+      "demo": "https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/01-auto-zoom/index.html"
+    },
+    {
+      "group": "Запись и монтаж",
+      "title": "Экран и камера Zoom",
+      "date": "18 ноя",
+      "status": "live",
+      "detail": "Если в демонстрации есть устойчивое окно камеры, Clipmkr может показать его отдельно и сохранить весь экран в вертикальном клипе. Вручную можно выбрать одну из трёх раскладок.",
+      "limit": "Автоматический выбор проверяли с этапа сборки. Если признаков демонстрации мало, остаётся обычное кадрирование.",
+      "step": "Прогнать записи с перемещением камеры и несколькими сменами сцены.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/zoom-first-render-auto/08_qe_report.md",
+      "demo": "https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/01-auto-zoom/index.html"
+    },
+    {
+      "group": "Клипы и публикация",
+      "title": "Пересборка без простоя",
+      "date": "18 ноя",
+      "status": "live",
+      "detail": "Карточка показывает, когда обновляется оформление. Предыдущий файл можно смотреть и скачивать до публикации новой версии.",
+      "limit": "Сбой и восстановление проверены на стенде. На рабочем сайте проверяли успешное обновление.",
+      "step": "Проверить восстановление после разрыва связи во время пересборки.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/clip-layout-status/08_qe_report.md",
+      "demo": "https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/02-layout-status/index.html"
+    },
+    {
+      "group": "Клипы и публикация",
+      "title": "Смена музыки",
+      "date": "18 ноя",
+      "status": "live",
+      "detail": "В готовом клипе можно сменить музыку, пока соседний фрагмент той же записи ещё обрабатывается.",
+      "limit": "Файл выбранного клипа уже должен быть доступен. Общий повтор всех неудачных фрагментов остаётся отдельной задачей.",
+      "step": "Проверить поведение при одновременной правке одного клипа с двух устройств.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/music-ready-while-rendering/08_qe_report.md",
+      "demo": "https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/03-music/index.html"
+    },
+    {
+      "group": "Клипы и публикация",
+      "title": "Полный экран",
+      "date": "18 ноя",
+      "status": "live",
+      "detail": "В кабинете и по гостевой ссылке можно развернуть ролик на весь экран. При выходе сохраняется позиция воспроизведения.",
+      "limit": "Проверены Chromium и WebKit. Поведение на физическом iPhone требует отдельного прогона.",
+      "step": "Повторить просмотр с поворотом телефона и возвратом в карточку.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/mobile-clip-fullscreen/08_qe_report.md",
+      "demo": "https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/04-fullscreen/index.html"
+    },
+    {
+      "group": "Клипы и публикация",
+      "title": "Адрес подписки в кадре",
+      "date": "18 ноя",
+      "status": "live",
+      "detail": "Публичная кнопка показывает адрес подписки. Подходящий короткий адрес остаётся в кадре последние 2,5 секунды нового MP4.",
+      "limit": "Для старых клипов нужна пересборка. Параметры запроса и фрагмент ссылки в кадр не попадают.",
+      "step": "Проверить читаемость подписи после загрузки на разные видеоплощадки.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/subscribe-cta-label/08_qe_report.md",
+      "demo": null
+    },
+    {
+      "group": "Кабинет и сервис",
+      "title": "Кабинет блогера",
+      "date": "02 ноя",
+      "status": "live",
+      "detail": "Блогер и владелец видят результат привлечения по ссылке. Базовые лимиты записи составляют 90 минут для пользователя и 120 для блогера. Владелец может изменить лимит конкретного блогера.",
+      "limit": "Три роли проверены с тестовым магазином. Длинный исходник подготовили повторением записи.",
+      "step": "Провести сверку начислений с реальным партнёром после возврата платежа.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/blogger-acceptance/08_qe_report.md",
+      "demo": null
+    },
+    {
+      "group": "Кабинет и сервис",
+      "title": "Пакеты и квитанции",
+      "date": "17 ноя",
+      "status": "live",
+      "detail": "В ноябре подключили рабочий магазин. Перед покупкой проверяют подтверждение почты, выбранный пакет сохраняется. Квитанция сервиса дополняет фискальный чек.",
+      "limit": "Зафиксирован реальный чек. После обновления почтового сценария повторную покупку и получение письма во входящих не наблюдали.",
+      "step": "На следующей согласованной покупке сверить зачисление, повторный вход и доставку обоих писем.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-18-project-dynamics/evidence.md",
+      "demo": null
+    },
+    {
+      "group": "Кабинет и сервис",
+      "title": "История поддержки",
+      "date": "18 ноя",
+      "status": "live",
+      "detail": "После входа с подтверждённой почтой можно сразу открыть свой последний диалог. Переписка сохраняется после повторного входа.",
+      "limit": "Гостевые и подтверждённые истории автоматически не объединяются.",
+      "step": "Проверить переход из гостевого обращения в подтверждённую сессию.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/support-history-default/08_qe_report.md",
+      "demo": "https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/05-support-history/index.html"
+    },
+    {
+      "group": "Кабинет и сервис",
+      "title": "Планы и предложения",
+      "date": "18 ноя",
+      "status": "live",
+      "detail": "Планы доступны без регистрации. Через «Предложить функцию» можно обратиться в поддержку. Команда получает уведомления в Telegram со ссылкой на диалог.",
+      "limit": "Страница планов обновляется вручную. Telegram Bot API подтвердил приём уведомлений, прочтение человеком не измеряли.",
+      "step": "Проследить путь одного предложения от отправки до решения и ответа автору.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-25-project-dynamics/evidence.md",
+      "demo": "https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/06-feature-request/index.html"
+    },
+    {
+      "group": "Следующие шаги",
+      "title": "Скачать все готовые",
+      "date": "25 ноя",
+      "status": "mockup",
+      "detail": "В интерактивном макете для пяти готовых клипов запуск скачивания занимает одно действие вместо девяти. Счётчик учитывает и частично готовую запись.",
+      "limit": "Это расчёт по сценарию. Макет не передаёт MP4 и не проверяет разрешения браузера.",
+      "step": "Согласовать макет, проверить получение всех файлов и состояние частичного результата.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-25-project-dynamics/evidence.md",
+      "demo": "https://djd1m.github.io/clipmkr/mockups/download-ready-clips-20261125/index.html"
+    },
+    {
+      "group": "Следующие шаги",
+      "title": "Следующий готовый клип",
+      "date": "25 ноя",
+      "status": "idea",
+      "detail": "Предлагается переходить к следующему готовому фрагменту и запускать его одним действием. Для пяти клипов расчёт даёт пять действий вместо девяти.",
+      "limit": "Доступен анализ действий. Для этого предложения нет утверждённого макета и пользовательского измерения.",
+      "step": "Сравнить последовательный просмотр с текущим способом выбора на одинаковом наборе клипов.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-25-project-dynamics/evidence.md",
+      "demo": null
+    },
+    {
+      "group": "Следующие шаги",
+      "title": "Смена сцен в стриме",
+      "date": "25 ноя",
+      "status": "idea",
+      "detail": "При смене сцены можно обновлять расположение ведущего и содержимого кадра. Для этого пригодится уже работающая компоновка экрана и камеры.",
+      "limit": "Описаны сценарии и исследование. Автоматическое сопровождение смены сцен ещё не подтверждено.",
+      "step": "Собрать пилот с несколькими переходами, проверить синхронность звука и кадра.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/research/streamer-facecam/README.md",
+      "demo": null
+    }
+  ],
+  "blocks": [
+    {
+      "title": "Загрузка с паузой",
+      "level": 4,
+      "use": "Для длинных видео, аудиозаписей и архивов. Сохраняйте принятые части файла, чтобы продолжить передачу после разрыва.",
+      "limit": "Нужны хранилище с загрузкой по частям, проверка того же файла и защита от повторного списания.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/upload-pause-preferences/08_qe_report.md",
+      "proof": "После изменения настройки передачу продолжили с прежними частями в S3. Получили клип и подтвердили одно списание."
+    },
+    {
+      "title": "Версии результата",
+      "level": 4,
+      "use": "Для генерации видео, изображений и отчётов. Пока новый файл обрабатывается, оставьте читателю прежнюю версию.",
+      "limit": "Понадобятся очередь, отдельные версии файлов и атомарное переключение. Ошибки стоит проверить в изолированной среде.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/clip-layout-status/08_qe_report.md",
+      "proof": "На сайте проверили смену версии и доступ к прошлому файлу при пересборке. Отказ обработчика воспроизвели на стенде."
+    },
+    {
+      "title": "История поддержки",
+      "level": 4,
+      "use": "Для личных кабинетов и сервисов с подпиской. Открывайте диалог пользователя одним действием после входа.",
+      "limit": "Свяжите диалог с проверенным аккаунтом. Проверьте смену пользователя на одном устройстве и разграничение гостевой истории.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/support-history-default/08_qe_report.md",
+      "proof": "На рабочем сайте проверили два тестовых аккаунта. После повторного входа каждый видел собственную историю."
+    },
+    {
+      "title": "Учёт рекомендаций",
+      "level": 3,
+      "use": "Для продуктов с партнёрами. Показывайте блогеру и владельцу регистрации, активность и оплаты из одного источника.",
+      "limit": "Определите правила привязки и возвратов, отделите тестовые операции от реальных. Проверьте расчёт с реальным партнёром.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/blogger-acceptance/08_qe_report.md",
+      "proof": "Путь трёх ролей пройден с тестовыми платежами. Полный цикл реальной выплаты партнёру этим сценарием не подтверждён."
+    },
+    {
+      "title": "Возврат попытки",
+      "level": 3,
+      "use": "Для ИИ-сервисов с лимитами. Верните попытку пользователю при подтверждённом отказе поставщика до выполнения задания.",
+      "limit": "Опишите точный перечень ошибок. Неизвестный исход требует сверки. Повтор события не должен повторно пополнить лимит.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/cloudru-selection-quota-refund/08_qe_report.md",
+      "proof": "Проверка воспроизвела отказ провайдера на границе HTTP. Специально создавать сбой в рабочем сервисе не потребовалось."
+    },
+    {
+      "title": "Пакетное скачивание",
+      "level": 1,
+      "use": "Для экспорта нескольких готовых видео, документов или изображений из одной задачи.",
+      "limit": "Сначала согласуйте сценарий и проверьте, как браузер сохраняет несколько файлов. Включайте только доступные результаты.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-25-project-dynamics/evidence.md",
+      "proof": "Макет показывает число файлов и состояния полной и частичной готовности. Получение нескольких MP4 ещё не проверяли."
+    }
+  ],
+  "events": [
+    {
+      "date": "28 окт",
+      "title": "Проверили длинную запись",
+      "body": "Из 88 минут получили четыре клипа. Все воспроизвели в браузере, один скачали и проверили.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/launch-readiness-20261028/README.md"
+    },
+    {
+      "date": "02 ноя",
+      "title": "Прошли путь трёх ролей",
+      "body": "Проверили загрузку, лимиты блогера, регистрацию по ссылке, тестовую оплату и отчёты двух кабинетов.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/blogger-acceptance/08_qe_report.md"
+    },
+    {
+      "date": "06 ноя",
+      "title": "Упростили кабинет",
+      "body": "Второстепенные настройки раскрываются по запросу. На сайте прошли путь от загрузки до скачивания двух роликов.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/research/ux-audit-method-comparison-20261202/README.md"
+    },
+    {
+      "date": "11 ноя",
+      "title": "Открыли оплату пакетов",
+      "body": "Подключили рабочий магазин. В приложении появились напоминания о ручной покупке следующего пакета.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-11-project-dynamics/report.md"
+    },
+    {
+      "date": "17 ноя",
+      "title": "Вернули загрузку после паузы",
+      "body": "Настройки можно поменять без потери загруженных частей. Подтверждение почты перед оплатой сохраняет выбор пакета.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-18-project-dynamics/evidence.md"
+    },
+    {
+      "date": "18 ноя",
+      "title": "Обновили монтаж и поддержку",
+      "body": "За день вышли девять изменений, включая автокомпоновку, смену музыки и полноэкранный просмотр. Опубликованы семь демонстраций.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-25-project-dynamics/evidence.md"
+    },
+    {
+      "date": "25 ноя",
+      "title": "Показали макет скачивания",
+      "body": "Для пяти клипов предложили уменьшить число действий с девяти до одного. Получение файлов ещё предстоит проверить.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-25-project-dynamics/evidence.md"
+    },
+    {
+      "date": "02 дек",
+      "title": "Проверили резервные копии",
+      "body": "Восстановили запуск резервирования и сверили локальный снимок с двумя внешними копиями. Полную проверку восстановления базы данных не проводили.",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/operations/2026-12-02-disk-cleanup.md"
+    }
+  ],
+  "live": 12,
+  "total": 15,
+  "scale": [
+    "Макет",
+    "Реализация",
+    "Проверено сценариями",
+    "Подтверждено в эксплуатации"
+  ],
+  "sources": [
+    {
+      "title": "Проверка длинной записи",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/launch-readiness-20261028/README.md"
+    },
+    {
+      "title": "Оплата и кабинеты",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-11-project-dynamics/report.md"
+    },
+    {
+      "title": "Загрузка и монтаж",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-18-project-dynamics/evidence.md"
+    },
+    {
+      "title": "Девять изменений и макеты",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-25-project-dynamics/evidence.md"
+    },
+    {
+      "title": "Резервные копии",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/operations/2026-12-02-disk-cleanup.md"
+    },
+    {
+      "title": "Сравнение UX-аудитов",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/research/ux-audit-method-comparison-20261202/README.md"
+    },
+    {
+      "title": "Как записаны демонстрации",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/research/demo-video-audit-2026-11-18/cursor-delivery.md"
+    },
+    {
+      "title": "Лицензия на исходный код",
+      "source": "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/research/licensing/source-provenance.md"
+    }
+  ]
+}

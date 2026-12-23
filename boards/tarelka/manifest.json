@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "canonical": "register.json",
+  "canonical_sha256": "1df9ee1c44056d7d2a97eec4daf046e4a5892a25bd1e87ab597d3e52f902ebf2",
+  "counts": {
+    "live": 15,
+    "off": 1
+  },
+  "artifacts": {
+    "index.html": "57275a6ff3cc3aa11786f9b28f3aaa5fbfe1a1b3480190e72e7ecef4dce9fc09",
+    "desktop-1440.png": "d50befca19f7e256f2b46e1ed4fe748444854d36ac2e976de7542da88cfe3446",
+    "mobile-375.png": "84613b2982ae0e0a3b1ee85434e503a0c175527f514d792caced07adeec293d4",
+    "blocks-1440.png": "0aaab3d58b1e73745e7d0a05b91799517a20bf29453a4ce172f62c73b035b256",
+    "feature-board-onepager.pdf": "585c4cff047fbb57607ccdfcdaba15ae332faa7a126a19a4364e411cea6729a6",
+    "verification.json": "b82c8582f52e67b70af7de5313ed7c2a86a812175eb64c546eba9d2eb00b7b2c"
+  }
+}

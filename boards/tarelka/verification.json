@@ -1,0 +1,127 @@
+{
+  "profiles": [
+    {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "width": 1440,
+      "features": 16,
+      "filters": 3,
+      "timelineEvents": 9,
+      "blocks": 6,
+      "focusReturn": true,
+      "minTarget44": true,
+      "externalRequests": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "width": 1280,
+      "features": 16,
+      "filters": 3,
+      "timelineEvents": 9,
+      "blocks": 6,
+      "focusReturn": true,
+      "minTarget44": true,
+      "externalRequests": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "width": 960,
+      "features": 16,
+      "filters": 3,
+      "timelineEvents": 9,
+      "blocks": 6,
+      "focusReturn": true,
+      "minTarget44": true,
+      "externalRequests": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "width": 768,
+      "features": 16,
+      "filters": 3,
+      "timelineEvents": 9,
+      "blocks": 6,
+      "focusReturn": true,
+      "minTarget44": true,
+      "externalRequests": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "width": 375,
+      "features": 16,
+      "filters": 3,
+      "timelineEvents": 9,
+      "blocks": 6,
+      "focusReturn": true,
+      "minTarget44": true,
+      "externalRequests": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "width": 320,
+      "features": 16,
+      "filters": 3,
+      "timelineEvents": 9,
+      "blocks": 6,
+      "focusReturn": true,
+      "minTarget44": true,
+      "externalRequests": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "width": 1440,
+      "features": 16,
+      "filters": 3,
+      "timelineEvents": 9,
+      "blocks": 6,
+      "focusReturn": true,
+      "minTarget44": true,
+      "externalRequests": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "width": 375,
+      "features": 16,
+      "filters": 3,
+      "timelineEvents": 9,
+      "blocks": 6,
+      "focusReturn": true,
+      "minTarget44": true,
+      "externalRequests": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "width": 320,
+      "features": 16,
+      "filters": 3,
+      "timelineEvents": 9,
+      "blocks": 6,
+      "focusReturn": true,
+      "minTarget44": true,
+      "externalRequests": 0,
+      "horizontalOverflow": false
+    }
+  ],
+  "pdf": {
+    "format": "A4 landscape",
+    "pages": 1,
+    "restoredView": "history"
+  },
+  "scope": "Локальный HTML. Внешние переходы сверены по URL. Проверки интерфейса в браузерах не включают физические устройства и работу внешних сервисов."
+}

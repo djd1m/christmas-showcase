@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "canonical": "register.json",
+  "canonical_sha256": "07c4e9565248bdf6b907e4a13558f72a5f9a0cb139891b549eed34609ca4fe33",
+  "counts": {
+    "live": 9,
+    "verify": 2,
+    "plan": 2,
+    "off": 1
+  },
+  "artifacts": {
+    "index.html": "63ecec331839311edfca7cb1dfef003f46a5c23bd2545081ff2f800c494bbfc1",
+    "desktop-1440.png": "5cf815054dcdcc88e6a8c299eec4c7950aa9c4bcde18c3840efd5f76b04f7778",
+    "mobile-375.png": "c5bcc0229c552c006bb1c70d738bea6e182e62ab55de535a879197e896fc6348",
+    "blocks-1440.png": "bff825fbf400cbb16de8ee315749a361b0b58c12846ea817f7f2d18e948dd6fa",
+    "feature-board-onepager.pdf": "261b7abbbe4e2e6f482f9a19d197033691c89baceed81dd44ea78b20ca4b05f2",
+    "verification.json": "fa0cac736de08429ecb76238ccc6571b8e6d8f1b632c069e52a12a9818614546"
+  }
+}

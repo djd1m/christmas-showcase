@@ -1,0 +1,183 @@
+{
+  "scope": "Проверка локального обзора в браузерах. Размеры экрана эмулированы. Рабочий сайт Clipmkr повторно не проверяли.",
+  "pdfPages": 1,
+  "checks": [
+    {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "width": 1440,
+      "filters": 4,
+      "features": 15,
+      "events": 8,
+      "blocks": 6,
+      "offlineVideo": {
+        "width": 1280,
+        "height": 720,
+        "duration": 17.333333,
+        "cues": 4
+      },
+      "noOverflow": true,
+      "focusReturned": true,
+      "externalRequests": 0
+    },
+    {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "width": 1024,
+      "filters": 4,
+      "features": 15,
+      "events": 8,
+      "blocks": 6,
+      "offlineVideo": {
+        "width": 1280,
+        "height": 720,
+        "duration": 17.333333,
+        "cues": 4
+      },
+      "noOverflow": true,
+      "focusReturned": true,
+      "externalRequests": 0
+    },
+    {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "width": 768,
+      "filters": 4,
+      "features": 15,
+      "events": 8,
+      "blocks": 6,
+      "offlineVideo": {
+        "width": 1280,
+        "height": 720,
+        "duration": 17.333333,
+        "cues": 4
+      },
+      "noOverflow": true,
+      "focusReturned": true,
+      "externalRequests": 0
+    },
+    {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "width": 375,
+      "filters": 4,
+      "features": 15,
+      "events": 8,
+      "blocks": 6,
+      "offlineVideo": {
+        "width": 1280,
+        "height": 720,
+        "duration": 17.333333,
+        "cues": 4
+      },
+      "noOverflow": true,
+      "focusReturned": true,
+      "externalRequests": 0
+    },
+    {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "width": 320,
+      "filters": 4,
+      "features": 15,
+      "events": 8,
+      "blocks": 6,
+      "offlineVideo": {
+        "width": 1280,
+        "height": 720,
+        "duration": 17.333333,
+        "cues": 4
+      },
+      "noOverflow": true,
+      "focusReturned": true,
+      "externalRequests": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "width": 1440,
+      "filters": 4,
+      "features": 15,
+      "events": 8,
+      "blocks": 6,
+      "offlineVideo": {
+        "width": 1280,
+        "height": 720,
+        "duration": 17.334,
+        "cues": 4
+      },
+      "noOverflow": true,
+      "focusReturned": true,
+      "externalRequests": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "width": 375,
+      "filters": 4,
+      "features": 15,
+      "events": 8,
+      "blocks": 6,
+      "offlineVideo": {
+        "width": 1280,
+        "height": 720,
+        "duration": 17.334,
+        "cues": 4
+      },
+      "noOverflow": true,
+      "focusReturned": true,
+      "externalRequests": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "width": 320,
+      "filters": 4,
+      "features": 15,
+      "events": 8,
+      "blocks": 6,
+      "offlineVideo": {
+        "width": 1280,
+        "height": 720,
+        "duration": 17.334,
+        "cues": 4
+      },
+      "noOverflow": true,
+      "focusReturned": true,
+      "externalRequests": 0
+    }
+  ],
+  "pdfFeatureTitles": 15,
+  "links": {
+    "note": "Для документов из GitHub проверен соответствующий файл raw.githubusercontent.com. Для демонстраций проверены страницы GitHub Pages.",
+    "responses": {
+      "https://djd1m.github.io/clipmkr/mockups/download-ready-clips-20261125/index.html": 200,
+      "https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/01-auto-zoom/index.html": 200,
+      "https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/02-layout-status/index.html": 200,
+      "https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/03-music/index.html": 200,
+      "https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/04-fullscreen/index.html": 200,
+      "https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/05-support-history/index.html": 200,
+      "https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/06-feature-request/index.html": 200,
+      "https://djd1m.github.io/clipmkr/tutorials/demo/clipmkr-2026-11-18/index.html": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/operations/2026-12-02-disk-cleanup.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-11-project-dynamics/report.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-18-project-dynamics/evidence.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/2026-11-25-project-dynamics/evidence.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/reports/launch-readiness-20261028/README.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/research/demo-video-audit-2026-11-18/cursor-delivery.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/research/licensing/source-provenance.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/research/streamer-facecam/README.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/docs/research/ux-audit-method-comparison-20261202/README.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/blogger-acceptance/08_qe_report.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/clip-layout-status/08_qe_report.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/cloudru-selection-quota-refund/08_qe_report.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/mobile-clip-fullscreen/08_qe_report.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/music-ready-while-rendering/08_qe_report.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/original-video-access/08_qe_report.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/subscribe-cta-label/08_qe_report.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/support-history-default/08_qe_report.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/upload-pause-preferences/08_qe_report.md": 200,
+      "https://github.com/djd1m/clipmkr/blob/14dbd9cf741bd86549d543e7a4d43be555d24e5f/features/zoom-first-render-auto/08_qe_report.md": 200
+    }
+  }
+}

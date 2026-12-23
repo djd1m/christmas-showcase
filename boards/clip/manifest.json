@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "live": 12,
+    "mockup": 1,
+    "idea": 2
+  },
+  "sha256": {
+    "README.md": "66d89cac8abbb6cab0bd7f187c2545fd932cfe156dd01d0e37875df2d0058843",
+    "blocks-1440.png": "c9b7ea385b652e304e7c05b1ade66d2ea5e1289c3c0206b73c9d06c5490ae2bb",
+    "desktop-1440.png": "54bc5c0f39afbf2d386d4499b596be401444e2585888e7c131fd3a0ce5ce641e",
+    "feature-board-onepager.pdf": "e7463b2e763943a409665bc286ef972e61093f7af1a121e29bde354d95dc0348",
+    "index.html": "bec7a2c6cbc731dee88809e051af5311e7c017bdd455d2eefc4d22cc7b878d04",
+    "mobile-375.png": "e899912654e413ab8c4a3ee3b9eeabc8fd03fcc876c6ebf5e859a93bcecae78c",
+    "register.json": "537a0a0673696ffde4790244e91ad17628fac757c9f50857a7d9a1cfd64afb61",
+    "verification.json": "7202b081b42b81836eea99bd7e23cf588905a3fbbadbd08853342f77a01cd54d"
+  }
+}
