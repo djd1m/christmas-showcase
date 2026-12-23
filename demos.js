@@ -137,7 +137,7 @@
     show();
   }
 
-  window.renderDemos = (container, { project = 0 } = {}) => {
+  window.renderDemos = (container, { project = 0, scene = 0 } = {}) => {
     const list = scenes[project];
     const videos = project === 0;
     const label = videos ? 'Видеотур · 2:46' : 'Сценарии';
@@ -262,6 +262,6 @@
     picker.onchange = () => open(Number(picker.value), true);
     root.querySelector('.dm-quick button').onclick = () =>
       open((index + 1) % list.length, true);
-    open(0);
+    open(list[scene] ? scene : 0);
   };
 })();

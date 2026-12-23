@@ -129,7 +129,7 @@ svg {
 header,
 .tools,
 nav,
-nav a,
+nav button,
 .status,
 .below,
 .topline,
@@ -163,7 +163,7 @@ nav {
   background: #020c2296;
   gap: 2px;
 }
-nav a {
+nav button {
   font-size: 14px;
   min-height: 40px;
   padding: 0 16px;
@@ -175,7 +175,7 @@ nav b {
   font: 620 14px Wide;
   color: var(--gold);
 }
-nav a[aria-current='page'],
+nav button[aria-current='page'],
 .gold,
 #go {
   background: linear-gradient(#fff6, #ffffff02), var(--gold);
@@ -186,7 +186,7 @@ nav a[aria-current='page'],
   color: #162338;
   font-weight: 700;
 }
-nav a[aria-current='page'] b {
+nav button[aria-current='page'] b {
   color: inherit;
 }
 .tools {
@@ -632,7 +632,7 @@ article p {
   .tools .back {
     display: none;
   }
-  nav a {
+  nav button {
     padding: 0 10px;
   }
   body {
@@ -670,7 +670,7 @@ article p {
     width: 31px;
     height: 31px;
   }
-  nav a {
+  nav button {
     padding: 0 12px;
   }
   .map-grid {
@@ -840,7 +840,7 @@ article p {
     justify-content: space-between;
     padding: 3px;
   }
-  nav a {
+  nav button {
     font-size: 13px;
     padding: 0 6px;
     flex: 1 auto;
@@ -859,7 +859,7 @@ article p {
     width: 24px;
     height: 24px;
   }
-  nav a {
+  nav button {
     padding: 0 3px;
     font-size: 12px;
   }
@@ -891,5 +891,211 @@ article p {
   }
   .tile.hit img {
     animation: none;
+  }
+}
+/* Campaign */
+nav button.locked {
+  opacity: 0.78;
+}
+nav button.locked b {
+  color: #b4cbe4;
+}
+#eyebrow {
+  letter-spacing: 0.08em;
+}
+#steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 650;
+  margin: -4px 0 11px;
+}
+#steps i {
+  height: 6px;
+  width: 23px;
+  background: #ffffff30;
+  border-radius: 4px;
+}
+#steps .on {
+  background: var(--gold);
+}
+#steps i:first-child {
+  margin-left: 5px;
+}
+#lights i:nth-child(6n + 1):not(:first-child) {
+  margin-left: 5px;
+}
+[data-mode='A'] .tile {
+  touch-action: none;
+}
+[data-mode='C'] .tile {
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+#chapters,
+#restart {
+  width: min(94vw, 480px);
+}
+#chapters {
+  padding-bottom: 20px;
+}
+#route {
+  padding: 18px 20px 10px;
+}
+#route h3 {
+  color: var(--owner);
+  font-size: 19px;
+}
+#route p {
+  font-size: 14px;
+  color: #c0d5f4;
+  margin: 8px 0 18px;
+}
+#route button {
+  justify-content: flex-start;
+  display: flex;
+  gap: 14px;
+  border: 1px solid #cde8ff32;
+  border-radius: 12px;
+  width: 100%;
+  margin-bottom: 7px;
+  padding: 8px 13px;
+  background: #b9daf60a;
+  text-align: left;
+}
+#route button:disabled {
+  opacity: 0.54;
+  cursor: default;
+  color: inherit;
+}
+#route button b {
+  color: var(--owner);
+}
+#route button small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+#resume {
+  width: calc(100% - 40px);
+  margin: 0 20px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#reset {
+  color: #ffb5ab;
+}
+#place .actions {
+  font-size: 14px;
+}
+#board .won {
+  width: 100%;
+  text-align: center;
+  gap: 12px;
+  padding: 14px 5px;
+}
+#board .won img {
+  width: clamp(54px, 23cqw, 100px);
+}
+.won h2 {
+  font-size: clamp(17px, 5.3cqw, 23px);
+}
+#cardForm {
+  display: grid;
+  gap: 9px;
+  width: 90%;
+  max-width: 290px;
+}
+#cardForm label {
+  font-size: 14px;
+  color: var(--muted);
+}
+#recipient {
+  border-radius: 11px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  color: #fff;
+  background: #051933;
+  border: 1px solid #ffffff50;
+  font:
+    500 16px Onest,
+    sans-serif;
+}
+#recipient::placeholder {
+  color: #b8cce1;
+}
+#again,
+#tour {
+  font-size: 14px;
+  color: var(--muted);
+}
+@media (max-width: 480px) {
+  #route {
+    padding: 15px 12px 5px;
+  }
+  #route button {
+    font-size: 13px;
+    gap: 8px;
+    padding: 8px;
+  }
+  #resume {
+    font-size: 14px;
+  }
+  #board .won {
+    gap: 7px;
+  }
+}
+.reward {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  border-radius: inherit;
+  background: #081734d4;
+  animation: reveal 1.4s both;
+}
+.reward svg {
+  width: 26%;
+  height: auto;
+  stroke: none;
+  filter: drop-shadow(0 0 18px #ffbc565f);
+}
+.reward strong {
+  font:
+    500 clamp(15px, 5cqw, 20px) Wide,
+    sans-serif;
+}
+.reward .windows {
+  animation: lightup 0.38s 0.55s both;
+}
+@keyframes reveal {
+  0%,
+  23%,
+  100% {
+    opacity: 0;
+  }
+  37%,
+  87% {
+    opacity: 1;
+  }
+}
+@keyframes lightup {
+  from {
+    fill: #344a77;
+  }
+  to {
+    fill: #ffbe25;
+    filter: drop-shadow(0 0 4px #ffbe25);
   }
 }

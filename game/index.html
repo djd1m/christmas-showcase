@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Снежный город · Три игровых макета</title>
+    <title>Снежный город · Рождественская игра</title>
     <meta name="theme-color" content="#091834" />
     <link rel="icon" href="pieces/snow.svg" />
-    <link rel="stylesheet" href="winter.css" />
+    <link rel="stylesheet" href="winter.css?v=2" />
   </head>
   <body>
     <svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
@@ -44,10 +44,10 @@
       <a href="../" class="brand"
         ><img src="pieces/snow.svg" alt="" /> Снежный город</a
       >
-      <nav aria-label="Игровые макеты">
-        <a href="#A"><b>A</b>Три в ряд</a>
-        <a href="#B"><b>B</b>Экспресс</a>
-        <a href="#C"><b>C</b>Сдвиг</a>
+      <nav aria-label="Уровни по главам">
+        <button data-chapter="0"><b>1</b>Три в ряд</button>
+        <button data-chapter="1"><b>2</b>Экспресс</button>
+        <button data-chapter="2"><b>3</b>Сдвиг</button>
       </nav>
       <div class="tools">
         <button id="audio" aria-label="Включить звук">
@@ -59,13 +59,14 @@
     <main>
       <section id="play" class="glass">
         <div class="status">
-          <span id="eyebrow"></span
+          <button id="eyebrow" aria-haspopup="dialog"></button
           ><button id="hint">
             <svg><use href="#light" /></svg>Подсказка
           </button>
         </div>
         <h1></h1>
         <p id="task"></p>
+        <div id="steps" hidden></div>
         <div id="board" role="group" aria-label="Игровое поле"></div>
         <div class="below">
           <span id="message" aria-live="polite"></span
@@ -112,6 +113,26 @@
         </aside>
       </div>
     </dialog>
+    <dialog id="chapters" aria-labelledby="chapters-title">
+      <div class="topline">
+        <h2 id="chapters-title">Уровни</h2>
+        <button class="close" aria-label="Закрыть">
+          <svg><use href="#x" /></svg>
+        </button>
+      </div>
+      <div id="route"></div>
+      <button class="gold" id="resume"></button>
+    </dialog>
+    <dialog id="restart" aria-labelledby="restart-title">
+      <div class="topline"><h2 id="restart-title">Начать заново?</h2></div>
+      <article>
+        <p>Все окна погаснут. Вы вернётесь на первый уровень.</p>
+        <div class="actions">
+          <button class="close-reset">Отмена</button
+          ><button class="gold" id="erase">Начать заново</button>
+        </div>
+      </article>
+    </dialog>
     <dialog id="info" aria-labelledby="info-title">
       <div class="topline">
         <h2 id="info-title">Как зажечь город</h2>
@@ -121,33 +142,38 @@
       </div>
       <article>
         <p>
-          Три квартала, по шесть домов в каждом. Решите головоломку, чтобы
-          зажечь окна одного дома. За каждым зданием стоит блок из Clipmkr,
-          «Суфлёра» или «Тарелки».
+          Зажгите окна в 18 домах к Рождеству. Каждый уровень открывает одно
+          здание и знакомит с блоком проекта. Нажмите «Город 3D», чтобы
+          рассмотреть дома и открыть их карточки.
         </p>
-        <h3>Три игровых макета</h3>
+        <h3>Три главы</h3>
         <p>
-          <b>A · Огни города.</b> Меняйте соседние фишки местами. Соберите три
-          одинаковые по горизонтали или вертикали.
-        </p>
-        <p>
-          <b>B · Рейс за подарками.</b> Отправляйте грузы одним касанием.
-          Нажмите на группу из четырёх или более одинаковых фишек. Они должны
-          соприкасаться сторонами.
+          <b>1 · Огни города.</b> В квартале Clipmkr меняйте две соседние фишки
+          местами. Соберите по горизонтали или вертикали ряд из трёх одинаковых
+          фишек.
         </p>
         <p>
-          <b>C · Хрустальный шар.</b> Сдвиньте целый ряд на одну клетку.
-          Соберите вертикаль из трёх одинаковых фишек. Крайняя фишка переходит
-          на другой конец ряда.
+          <b>2 · Рейс за подарками.</b> В квартале «Суфлёра» нажимайте на группу
+          одинаковых фишек с общей стороной. Они могут образовать любую фигуру.
         </p>
         <p>
-          В каждом варианте вас ждёт ход с решением. Подсказка бесплатная.
-          Прогресс у каждого макета свой и сохраняется до перезагрузки страницы.
+          <b>3 · Хрустальный шар.</b> В квартале «Тарелки» сдвигайте ряд на одну
+          клетку стрелкой или пальцем, чтобы собрать вертикальную тройку.
+          Крайняя фишка переходит на другой конец ряда.
         </p>
-        <a href="../">Вернуться к витрине ↗</a>
+        <p>
+          В конце главы задания усложняются. Для каждого поля есть решение за
+          один ход. При ошибке можно пробовать снова, сменить поле кнопкой ↻ или
+          взять подсказку.
+        </p>
+        <p id="saving"></p>
+        <div class="actions">
+          <a href="../">К витрине ↗</a
+          ><button id="reset">Начать заново</button>
+        </div>
       </article>
     </dialog>
     <script src="../data.js"></script>
-    <script type="module" src="winter.js"></script>
+    <script type="module" src="winter.js?v=2"></script>
   </body>
 </html>

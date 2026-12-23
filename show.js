@@ -349,7 +349,7 @@ function external(url, name) {
     ' ↗</a>'
   );
 }
-function demo(i = 0) {
+function demo(i = 0, scene = 0) {
   const q = projects[i];
   openPanel(
     'Демо · ' + q.name,
@@ -364,7 +364,7 @@ function demo(i = 0) {
     'demo/' + q.id,
     tabs(i, 'demo'),
   );
-  window.renderDemos($('gallery'), { project: i });
+  window.renderDemos($('gallery'), { project: i, scene });
 }
 function tabs(i, fun) {
   return (

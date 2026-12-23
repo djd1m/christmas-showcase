@@ -14,9 +14,9 @@
 
 ## Снежный город
 
-[Сравнить три игровых макета](https://djd1m.github.io/christmas-showcase/game/) · [Рассмотреть 18 домов в 3D](https://djd1m.github.io/christmas-showcase/game/#city) · [Правила и план разработки](game/README.md)
+[Играть · 3 главы и 18 уровней](https://djd1m.github.io/christmas-showcase/game/) · [Рассмотреть 18 домов в 3D](https://djd1m.github.io/christmas-showcase/game/#city) · [Правила игры](game/README.md)
 
-[![Снежный город — три игровых макета и карта 18 зданий](previews/snow-city.png)](https://djd1m.github.io/christmas-showcase/game/)
+[![Снежный город — три главы и карта 18 зданий](previews/snow-city.png)](https://djd1m.github.io/christmas-showcase/game/)
 
 ## Библиотека блоков
 

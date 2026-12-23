@@ -285,7 +285,11 @@ function deepLink() {
   if (detail.open) detail.close();
   if (Object.hasOwn(libraryViews, view))
     modules(project, view, /^[1-4]$/.test(n) ? Number(n) : 0);
-  else if (view === 'demo') demo(Math.max(project, 0));
+  else if (view === 'block' && project >= 0 && /^[1-6]$/.test(n)) {
+    modules(project);
+    inspectBlock(project, Number(n) - 1);
+  } else if (view === 'demo')
+    demo(Math.max(project, 0), /^[1-7]$/.test(n) ? Number(n) - 1 : 0);
   else if (view === 'overview') overview(Math.max(project, 0));
   else if (modal.open) modal.close();
 }

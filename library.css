@@ -686,3 +686,59 @@ nav .adv-action span {
 #heading:focus {
   outline: none;
 }
+.hub .snow-city {
+  grid-column: 1/-1;
+  color: #fff9eb;
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid #417298;
+  border-radius: 18px;
+  min-height: 108px;
+  padding: 20px 24px;
+  background:
+    linear-gradient(
+      90deg,
+      #0d2243 1%,
+      #0d2243ce 31%,
+      #0d224300 57%,
+      #0d22430f 79%,
+      #0d2243ca
+    ),
+    url(game/art/A.webp) 50% 49% / cover;
+}
+.B .snow-city {
+  border-radius: 4px;
+}
+.snow-city b {
+  background: #ffdf99;
+  color: #112543;
+  padding: 11px 20px;
+  border-radius: 13px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.hub .snow-city:hover {
+  border-color: #ffdf99;
+  text-decoration: none;
+}
+@media (max-width: 760px) {
+  .hub .snow-city {
+    padding: 14px;
+    min-height: 145px;
+    background-position: 50% 40%;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
+    background-image:
+      linear-gradient(90deg, #0d2243 0%, #0d2243cf 39%, transparent 80%),
+      url(game/art/A.webp);
+  }
+  .snow-city small {
+    max-width: 170px;
+  }
+  .snow-city b {
+    font-size: 13px;
+    padding: 8px 15px;
+  }
+}
